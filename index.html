@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Customer Experience Survey</title>
+    <link rel="stylesheet" href="survey.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Customer Experience Survey</h1>
+
+        <form id="googleForm">
+            <fieldset>
+                <legend>Personal Information</legend>
+                <label><strong>Name:</strong><br><input type="text" name="name" required></label>
+                <label><strong>Email:</strong><br><input type="email" name="email"></label>
+                <label><strong>Age:</strong><br><input type="number" name="age" min="10" max="100"></label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Basic Questions</legend>
+
+                <label><strong>Gender:</strong></label><br>
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+
+                <br><br>
+                <label><strong>Age Group:</strong></label><br>
+                <label><input type="radio" name="ageGroup" value="Under 18" required> Under 18</label>
+                <label><input type="radio" name="ageGroup" value="18-30"> 18–30</label>
+                <label><input type="radio" name="ageGroup" value="31-50"> 31–50</label>
+                <label><input type="radio" name="ageGroup" value="51+"> 51+</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Service Rating</legend>
+
+                <label for="service_rating"><strong>How satisfied are you with our service?</strong></label>
+                <select name="service_rating" id="service_rating" required>
+                    <option value="">--Please select--</option>
+                    <option value="very_satisfied">Very Satisfied</option>
+                    <option value="satisfied">Satisfied</option>
+                    <option value="neutral">Neutral</option>
+                    <option value="dissatisfied">Dissatisfied</option>
+                </select>
+
+                <p><strong>What features do you use? (Check all that apply):</strong></p>
+                <label><input type="checkbox" name="feature" value="chat"> Live Chat</label>
+                <label><input type="checkbox" name="feature" value="support"> Email Support</label>
+                <label><input type="checkbox" name="feature" value="faq"> FAQs</label>
+
+                <p><strong>Preferred Contact Method:</strong></p>
+                <select name="contact_method">
+                    <option value="">--Please choose--</option>
+                    <option value="email">Email</option>
+                    <option value="phone">Phone</option>
+                    <option value="chat">Live Chat</option>
+                </select>
+            </fieldset>
+
+            <fieldset>
+                <legend>Additional Feedback</legend>
+                <label><strong>Comments:</strong><br>
+                    <textarea name="comments" rows="5" placeholder="Tell us how we can improve..."></textarea>
+                </label>
+            </fieldset>
+
+            <div class="buttons">
+                <input type="reset" value="Reset">
+                <input type="submit" value="Submit">
+            </div>
+        </form>
+
+        <script>
+            const scriptURL = "https://script.google.com/macros/s/AKfycbwamdEyLxMkfw5f5ECe6JaMSp2DKaffAEVT2vK9_5qw-mReKgu_1iaYebAo1hpiDg5C/exec";
+            const form = document.getElementById('googleForm');
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+                    .then(response => {
+                        alert("Form submitted successfully!");
+                        form.reset();
+                    })
+                    .catch(error => alert('Error!', error.message));
+            });
+        </script>
+    </div>
+</body>
+
+</html>
